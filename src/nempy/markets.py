@@ -2356,7 +2356,7 @@ class SpotMarket:
         if self.validate_inputs:
             self._validate_generic_constraint_parameters(generic_constraint_parameters)
         type_and_rhs = hf.save_index(generic_constraint_parameters, 'constraint_id', self._next_constraint_id)
-        self._constraints_rhs_and_type['generic'] = type_and_rhs.loc[:, ['set', 'constraint_id', 'type', 'rhs']]
+        self._market_constraints_rhs_and_type['generic'] = type_and_rhs.loc[:, ['set', 'constraint_id', 'type', 'rhs']]
         self._next_constraint_id = type_and_rhs['constraint_id'].max() + 1
 
         if violation_cost is not None:
@@ -3167,7 +3167,7 @@ class SpotMarket:
             df = df.iloc[3:, :]
             return df
 
-        vars_to_remove = vars.groupby(['interconnector', 'link'], as_index=False)[['distance', 'variable_id']].apply(not_closest_three)
+        vars_to_remove = vars.groupby(['interconnector', 'link'], as_index=False).apply(not_closest_three, include_groups=False)
         si.disable_variables(vars_to_remove.loc[:, ['variable_id']])
 
     def get_constraint_set_names(self):
@@ -3807,6 +3807,11 @@ class SpotMarket:
 
         fcas_availability['availability'] = fcas_availability['dispatch'] + fcas_availability['service_slack']
         return fcas_availability.loc[:, ['unit', 'service', 'availability']]
+    
+    def get_generic_prices(self):
+        
+        prices = self._market_constraints_rhs_and_type['generic'].loc[:, ['set', 'type', 'rhs', 'slack', 'price']]
+        return prices
 
 
 class ModelBuildError(Exception):
