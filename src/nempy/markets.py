@@ -118,7 +118,7 @@ class SpotMarket:
         self._allowed_contingency_fcas_services.remove('lower_reg')
         self._allowed_regulation_fcas_services = ['raise_reg', 'lower_reg']
         self._allowed_constraint_types = ['<=', '=', '>=']
-        self.solver_name = 'CBC'
+        self.solver_name = 'CDC'
         self.objective_value = None
 
         if 'loss_factor' not in unit_info.columns:
