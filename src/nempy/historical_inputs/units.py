@@ -310,6 +310,13 @@ class UnitData:
             ~(ramp_rates["scada_ramp_up_rate"].isna() &
               ramp_rates["scada_ramp_down_rate"].isna())
         ].copy()
+        # impute NaN values with unit-level maximum ramp rates
+        default_ramp_rates = self.get_unit_info()
+        default_ramp_rates = default_ramp_rates.loc[:, ['unit', 'max_ramp_up_rate', 'max_ramp_down_rate']]
+        ramp_rates = pd.merge(ramp_rates, default_ramp_rates, on='unit')
+        ramp_rates['scada_ramp_up_rate'] = ramp_rates['scada_ramp_up_rate'].fillna(ramp_rates['max_ramp_up_rate'])
+        ramp_rates['scada_ramp_down_rate'] = ramp_rates['scada_ramp_down_rate'].fillna(ramp_rates['max_ramp_down_rate'])
+        ramp_rates = ramp_rates.loc[:, ['unit', 'scada_ramp_down_rate', 'scada_ramp_up_rate', 'initial_output']]
         return ramp_rates
 
     def get_initial_unit_output(self):
