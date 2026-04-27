@@ -145,6 +145,12 @@ class SpotMarket:
         schema.add_column(dv.SeriesSchema(name='loss_factor', data_type=np.float64, must_be_real_number=True,
                                           not_negative=True))
         schema.add_column(dv.SeriesSchema(name='dispatch_type', data_type=str, allowed_values=['generator', 'load']))
+        schema.add_column(dv.SeriesSchema(name='max_ramp_up_rate', data_type=np.float64, must_be_real_number=True,
+                                          not_negative=True))
+        schema.add_column(dv.SeriesSchema(name='max_ramp_down_rate', data_type=np.float64, must_be_real_number=True,
+                                          not_negative=True))
+        schema.add_column(dv.SeriesSchema(name='loss_factor', data_type=np.float64, must_be_real_number=True,
+                                          not_negative=True))
         schema.validate(unit_info)
 
     def set_unit_volume_bids(self, volume_bids):
