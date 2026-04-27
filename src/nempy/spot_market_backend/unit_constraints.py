@@ -531,6 +531,7 @@ def fast_start_mode_two_constraints(fast_start_profile):
     units_ending_in_mode_two['target'] = (((units_ending_in_mode_two['time_in_end_mode'])
                                            / units_ending_in_mode_two['mode_two_length']) *
                                           units_ending_in_mode_two['min_loading'])
+    units_ending_in_mode_two['target'] = units_ending_in_mode_two['target'].fillna(0)
     units_ending_in_mode_two['min'] = units_ending_in_mode_two['target']
     units_ending_in_mode_two['max'] = units_ending_in_mode_two['target']
     units_ending_in_mode_two = units_ending_in_mode_two.loc[:, ['unit', 'dispatch_type', 'min', 'max']]
@@ -550,6 +551,7 @@ def fast_start_mode_four_constraints(fast_start_profile):
                                            (((units_ending_in_mode_four['time_in_end_mode']) /
                                              units_ending_in_mode_four['mode_four_length']) *
                                             units_ending_in_mode_four['min_loading']))
+    units_ending_in_mode_four['target'] = units_ending_in_mode_four['target'].fillna(0)
     units_ending_in_mode_four['min'] = units_ending_in_mode_four['target']
     units_ending_in_mode_four['max'] = units_ending_in_mode_four['target']
     units_ending_in_mode_four = units_ending_in_mode_four.loc[:, ['unit', 'dispatch_type', 'min', 'max']]
