@@ -41,8 +41,8 @@ name_map = {'TOTALCLEARED': 'energy',
             'SCADARAMPDOWNRATE': 'scada_ramp_down_rate',
             'INITIALMW': 'initial_output',
             'DIRECTION': 'dispatch_type',
-            'MAXRATEOFCHANGEUP': 'max_ramp_up_rate',
-            'MAXRATEOFCHANGEDOWN': 'max_ramp_down_rate'}
+            'MAX_RAMP_RATE_UP': 'max_ramp_up_rate',
+            'MAX_RAMP_RATE_DOWN': 'max_ramp_down_rate'}
 
 
 def map_aemo_column_names_to_nempy_names(dataframe):
