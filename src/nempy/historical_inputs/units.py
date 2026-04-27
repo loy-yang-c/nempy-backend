@@ -573,10 +573,10 @@ class UnitData:
             unit_details['SECONDARY_TLF'] * unit_details['DISTRIBUTIONLOSSFACTOR'],
             unit_details['TRANSMISSIONLOSSFACTOR'] * unit_details['DISTRIBUTIONLOSSFACTOR']
         )
-        unit_details = unit_details.loc[:, ['DUID', 'DIRECTION', 'CONNECTIONPOINTID', 'REGIONID', 'LOSSFACTOR']]
+        unit_details = unit_details.loc[:, ['DUID', 'DIRECTION', 'CONNECTIONPOINTID', 'REGIONID', 'LOSSFACTOR', 'MAXRATEOFCHANGEUP', 'MAXRATEOFCHANGEUP']]
         unit_details = an.map_aemo_column_names_to_nempy_names(unit_details)
         unit_details = an.map_aemo_column_values_to_nempy_name(unit_details, column='dispatch_type')
-        return unit_details.loc[:, ['unit', 'dispatch_type', 'region', 'loss_factor']]
+        return unit_details.loc[:, ['unit', 'dispatch_type', 'region', 'loss_factor', 'max_ramp_up_rate', 'max_ramp_down_rate']]
 
     def _get_unit_availability(self):
         bid_availability = self.get_unit_bid_availability()
