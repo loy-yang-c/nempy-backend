@@ -16,7 +16,9 @@ class InterfaceToSolver:
             self.linear_mip_model = Model("market", solver_name=CBC)
         elif solver_name == 'GUROBI':
             self.mip_model = Model("market", solver_name=GUROBI)
+            self.mip_model.threads = 1
             self.linear_mip_model = Model("market", solver_name=GUROBI)
+            self.linear_mip_model.threads = 1
         else:
             raise ValueError("Solver '{}' not recognised.")
 
